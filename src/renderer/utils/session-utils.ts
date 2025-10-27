@@ -27,6 +27,19 @@ export function migrateSession(session: Session): Session {
 }
 
 export function sortSessions(sessions: SessionMeta[]): SessionMeta[] {
+  // Check if any session has a custom displayOrder
+  const hasCustomOrder = sessions.some(s => s.displayOrder !== undefined)
+
+  if (hasCustomOrder) {
+    // Sort by displayOrder (ascending), treating undefined as Infinity (end of list)
+    return [...sessions].sort((a, b) => {
+      const orderA = a.displayOrder ?? Infinity
+      const orderB = b.displayOrder ?? Infinity
+      return orderA - orderB
+    })
+  }
+
+  // Default sorting: starred first, then newest first (reverse chronological)
   const reversed: SessionMeta[] = []
   const pinned: SessionMeta[] = []
   for (const sess of sessions) {

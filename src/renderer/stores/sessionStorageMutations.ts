@@ -109,7 +109,13 @@ export function reorderSessions(oldIndex: number, newIndex: number) {
   const store = getDefaultStore()
   store.set(atoms.sessionsListAtom, (sessions) => {
     const sortedSessions = sortSessions(sessions)
-    return sortSessions(arrayMove(sortedSessions, oldIndex, newIndex))
+    // Apply the move
+    const reordered = arrayMove(sortedSessions, oldIndex, newIndex)
+    // Assign displayOrder to all sessions based on their new position
+    return reordered.map((session, index) => ({
+      ...session,
+      displayOrder: index,
+    }))
   })
 }
 
@@ -134,7 +140,7 @@ export async function copySession(
 }
 
 export function getSessionMeta(session: SessionMeta) {
-  return pick(session, ['id', 'name', 'starred', 'assistantAvatarKey', 'picUrl', 'type'])
+  return pick(session, ['id', 'name', 'starred', 'assistantAvatarKey', 'picUrl', 'type', 'displayOrder'])
 }
 
 async function initPresetSessions() {
