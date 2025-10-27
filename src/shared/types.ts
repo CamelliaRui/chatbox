@@ -198,6 +198,7 @@ export interface Session {
   settings?: SessionSettings // 会话设置
   threads?: SessionThread[] // 历史话题列表
   threadName?: string // 当前话题名称
+  displayOrder?: number // 用户自定义排序顺序
   messageForksHash?: Record<
     string,
     {
@@ -211,7 +212,7 @@ export interface Session {
   > // 消息 ID 对应的分叉数据
 }
 
-export type SessionMeta = Pick<Session, 'id' | 'name' | 'starred' | 'assistantAvatarKey' | 'picUrl' | 'type'>
+export type SessionMeta = Pick<Session, 'id' | 'name' | 'starred' | 'assistantAvatarKey' | 'picUrl' | 'type' | 'displayOrder'>
 
 // 话题
 export interface SessionThread {
