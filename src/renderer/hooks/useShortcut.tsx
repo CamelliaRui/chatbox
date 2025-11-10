@@ -76,14 +76,14 @@ function keyboardShortcut(e: KeyboardEvent, navigate?: NavigationCallback) {
     return
   }
 
-  if (e.code === 'Tab' && ctrlKey && !shift) {
+  if (e.key === 'Tab' && ctrlKey && !shift) {
     sessionActions.switchToNext()
   }
-  if (e.code === 'Tab' && ctrlKey && shift) {
+  if (e.key === 'Tab' && ctrlKey && shift) {
     sessionActions.switchToNext(true)
   }
   for (let i = 1; i <= 9; i++) {
-    if (e.code === `Digit${i}` && ctrlKey) {
+    if (e.key === `${i}` && ctrlKey) {
       sessionActions.switchToIndex(i - 1)
     }
   }

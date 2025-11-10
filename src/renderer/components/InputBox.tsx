@@ -251,12 +251,12 @@ const InputBox = forwardRef<InputBoxRef, InputBoxProps>(
     const onKeyDown = (event: React.KeyboardEvent<HTMLTextAreaElement>) => {
       const isPressedHash: Record<ShortcutSendValue, boolean> = {
         '': false,
-        Enter: event.keyCode === 13 && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey,
-        'CommandOrControl+Enter': event.keyCode === 13 && (event.ctrlKey || event.metaKey) && !event.shiftKey,
-        'Ctrl+Enter': event.keyCode === 13 && event.ctrlKey && !event.shiftKey,
-        'Command+Enter': event.keyCode === 13 && event.metaKey,
-        'Shift+Enter': event.keyCode === 13 && event.shiftKey,
-        'Ctrl+Shift+Enter': event.keyCode === 13 && event.ctrlKey && event.shiftKey,
+        Enter: event.key === 'Enter' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey,
+        'CommandOrControl+Enter': event.key === 'Enter' && (event.ctrlKey || event.metaKey) && !event.shiftKey,
+        'Ctrl+Enter': event.key === 'Enter' && event.ctrlKey && !event.shiftKey,
+        'Command+Enter': event.key === 'Enter' && event.metaKey,
+        'Shift+Enter': event.key === 'Enter' && event.shiftKey,
+        'Ctrl+Shift+Enter': event.key === 'Enter' && event.ctrlKey && event.shiftKey,
       }
 
       // 发送消息
