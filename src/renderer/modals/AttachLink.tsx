@@ -27,7 +27,7 @@ const AttachLink = NiceModal.create(() => {
   const onKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
     const ctrlOrCmd = event.ctrlKey || event.metaKey
     // ctrl + enter 提交
-    if (event.keyCode === 13 && ctrlOrCmd) {
+    if (event.key === 'Enter' && ctrlOrCmd) {
       event.preventDefault()
       onSubmit()
       return
